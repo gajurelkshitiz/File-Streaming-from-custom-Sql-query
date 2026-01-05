@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package dbstream;
+
+option go_package = "github.com/gajurelkshitiz/go-file-streaming/proto;proto";
+
+// Service definition
+service DBService {
+  // Stream query result to client
+  rpc StreamQuery(QueryRequest) returns (stream QueryRow) {}
+  
+  // Stream data from client to insert into table
+  rpc StreamInsert(stream InsertRow) returns (InsertResponse) {}
+}
+
+// Request to run
+message QueryRequest {
+  string query = 1;
+}
+
+// Each row as JSON string
+message QueryRow {
+  string json_row = 1;
+}
+
+// Insert row with table name and JSON data
+message InsertRow {
+  string table_name = 1;
+  string json_row = 2;
+}
+
+// Response after all inserts
+message InsertResponse {
+  int32 rows_inserted = 1;
+  string message = 2;
+}
